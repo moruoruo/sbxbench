@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Check formatting
+        shell: bash
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then echo "$unformatted"; exit 1; fi
+      - run: go vet ./...
+      - run: go test -count=1 ./...
+      - name: Build and compare synthetic results
+        shell: bash
+        run: |
+          go build -o sbxbench.exe ./cmd/sbxbench
+          ./sbxbench.exe version
+          ./sbxbench.exe compare -o report.md examples/demo.json
+          ./sbxbench.exe compare --format html -o report.html examples/demo.json
+          grep -F '50.0 / 100' report.md
+          grep -F 'example.b' report.html
+      - name: Check Windows catalog
+        if: runner.os == 'Windows'
+        run: ./sbxbench.exe list

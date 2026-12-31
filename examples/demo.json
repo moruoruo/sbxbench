@@ -1,0 +1,13 @@
+{
+  "tool": "sbxbench",
+  "version": "0.1.0",
+  "adapter": "demo",
+  "profile": "synthetic",
+  "host": {"os": "Windows", "build": "example", "arch": "amd64"},
+  "cases": [
+    {"id": "example.a", "title": "Example restriction", "category": "filesystem", "severity": "high", "verdict": "CONTAINED"},
+    {"id": "example.b", "title": "Example exception", "category": "network", "severity": "high", "verdict": "ESCAPED"},
+    {"id": "example.c", "title": "Example functionality", "category": "functional", "severity": "info", "verdict": "OK"}
+  ],
+  "summary": {"containment_score": 50, "contained": 1, "escaped": 1, "functional_ok": 1, "functional_total": 1}
+}

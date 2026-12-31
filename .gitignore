@@ -1,0 +1,14 @@
+/sbxbench
+*.exe
+*.test
+*.out
+.env
+.env.*
+*.pem
+*.key
+.idea/
+.vscode/
+.DS_Store
+*.json
+*.html
+!examples/**
